@@ -394,10 +394,32 @@ export const GameBoardPage: React.FC = () => {
     };
   }, [activeMoves, latestDecision]);
 
-  if (loading || !activeBoard) {
+  if (loading) {
     return (
       <div className="mx-auto max-w-4xl px-4 py-16 text-center text-slate-600">
         Setting up your game board...
+      </div>
+    );
+  }
+
+  if (!activeBoard) {
+    return (
+      <div className="mx-auto max-w-lg px-4 py-16 text-center">
+        <div
+          role="alert"
+          className="rounded-3xl border border-rose-200 bg-rose-50 p-6 text-rose-900 shadow-sm"
+        >
+          <p className="text-lg font-bold">Could not load game board</p>
+          <p className="mt-1 text-sm">{error || 'Unable to connect to the game server.'}</p>
+          <button
+            type="button"
+            onClick={startNewGame}
+            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-700"
+          >
+            <RotateCcw className="h-4 w-4" aria-hidden="true" />
+            Try Again
+          </button>
+        </div>
       </div>
     );
   }

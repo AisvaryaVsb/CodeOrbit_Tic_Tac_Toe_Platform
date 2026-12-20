@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { CheckCircle2, Lightbulb, Puzzle, RotateCcw, XCircle } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Lightbulb, Puzzle, RotateCcw, XCircle } from 'lucide-react';
 import { GameBoard } from '../components/GameBoard';
 import { useAuth } from '../context/AuthContext';
 import { useSettings } from '../context/SettingsContext';
@@ -21,6 +21,7 @@ export const ChallengeModePage: React.FC = () => {
   } | null>(null);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     (async () => {
@@ -31,6 +32,8 @@ export const ChallengeModePage: React.FC = () => {
         if (res.challenges[0]) {
           setDisplayBoard(res.challenges[0].board);
         }
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'Unable to load challenges.');
       } finally {
         setLoading(false);
       }
@@ -49,6 +52,7 @@ export const ChallengeModePage: React.FC = () => {
   const handleMoveAttempt = async (cellIndex: number) => {
     if (!activePuzzle || submitting || feedback?.solved) return;
     setSubmitting(true);
+    setError('');
     try {
       const res = await api.challenges.attempt(activePuzzle.id, cellIndex);
       setDisplayBoard(res.boardAfter);
@@ -66,6 +70,8 @@ export const ChallengeModePage: React.FC = () => {
       } else {
         soundFX.playDraw(soundEnabled);
       }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not evaluate your move.');
     } finally {
       setSubmitting(false);
     }
@@ -73,6 +79,17 @@ export const ChallengeModePage: React.FC = () => {
 
   if (loading) {
     return <div className="mx-auto max-w-5xl px-4 py-12 text-center text-slate-600">Loading puzzles...</div>;
+  }
+
+  if (error && !activePuzzle) {
+    return (
+      <div className="mx-auto max-w-lg px-4 py-12 text-center">
+        <div role="alert" className="rounded-2xl border border-rose-200 bg-rose-50 p-5 text-sm text-rose-900">
+          <AlertCircle className="mx-auto mb-2 h-6 w-6 text-rose-600" aria-hidden="true" />
+          <p className="font-bold">{error}</p>
+        </div>
+      </div>
+    );
   }
 
   if (!activePuzzle || !displayBoard) {
