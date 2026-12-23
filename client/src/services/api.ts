@@ -206,6 +206,18 @@ export const api = {
         selectedScore: number;
         bestScore: number;
         boardAfter: Board;
+        aiAnalysis?: {
+          evaluatedStates: number;
+          executionTimeMs: number;
+          candidateMoves: Array<{
+            index: number;
+            row: number;
+            col: number;
+            score: number;
+            outcome: 'win' | 'draw' | 'loss';
+            isOptimal: boolean;
+          }>;
+        };
       }>(`/challenges/${id}/attempt`, {
         method: 'POST',
         body: JSON.stringify({ selectedMove }),

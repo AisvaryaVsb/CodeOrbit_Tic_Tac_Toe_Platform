@@ -143,6 +143,10 @@ export const GameBoardPage: React.FC = () => {
   }, [difficulty, ensureSession, humanSymbol, mode, opponentNameParam, soundEnabled]);
 
   useEffect(() => {
+    setShowTechDetails(showTechnicalAIByDefault);
+  }, [showTechnicalAIByDefault]);
+
+  useEffect(() => {
     startNewGame();
   }, [startNewGame]);
 
@@ -289,6 +293,7 @@ export const GameBoardPage: React.FC = () => {
     setError('');
     setHintMove(null);
     setHintMessage('');
+    setLatestDecision(null);
     try {
       const res = await api.games.undo(game.id);
       setGame(res.game);

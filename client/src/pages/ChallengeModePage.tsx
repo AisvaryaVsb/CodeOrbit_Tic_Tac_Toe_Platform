@@ -160,6 +160,16 @@ export const ChallengeModePage: React.FC = () => {
           <h2 className="mt-3 text-2xl font-extrabold text-slate-900">{activePuzzle.title}</h2>
           <p className="mt-1.5 text-base text-slate-600">{activePuzzle.description}</p>
 
+          {error && (
+            <div
+              role="alert"
+              className="mt-4 flex items-center gap-2 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800"
+            >
+              <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" aria-hidden="true" />
+              <span>{error}</span>
+            </div>
+          )}
+
           <div className="mt-6">
             <GameBoard
               board={displayBoard}

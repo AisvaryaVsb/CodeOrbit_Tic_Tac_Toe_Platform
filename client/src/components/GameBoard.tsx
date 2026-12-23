@@ -53,6 +53,8 @@ export const GameBoard: React.FC<GameBoardProps> = ({
     else if (e.key === 'ArrowLeft') nextIndex = row * 3 + ((col + 2) % 3);
     else if (e.key === 'ArrowDown') nextIndex = ((row + 1) % 3) * 3 + col;
     else if (e.key === 'ArrowUp') nextIndex = ((row + 2) % 3) * 3 + col;
+    else if (e.key === 'Home') nextIndex = 0;
+    else if (e.key === 'End') nextIndex = 8;
     else if (e.key >= '1' && e.key <= '9') {
       const digitIdx = Number(e.key) - 1;
       if (!disabled && board[digitIdx] === null && onCellClick) {
